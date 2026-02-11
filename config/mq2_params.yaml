@@ -1,0 +1,19 @@
+mq2_gas_node:
+  ros__parameters:
+    # ── Fake Mode ──────────────────────────────────────
+    fake_mode: true             # true: random data, false: real ADC
+
+    # ── I2C / ADC Settings ──────────────────────────────
+    i2c_bus: 1                  # /dev/i2c-1
+    adc_address: 0x48           # ADS1115 I2C address
+    adc_channel: 0              # ADS1115 channel (0-3) for MQ-2 signal
+    pga_gain: 1                 # ADS1115 PGA: 1=±4.096V (suitable for 5V logic)
+
+    # ── Publish Rate ────────────────────────────────────
+    publish_rate: 1.0           # Hz (gas sensors are slow)
+
+    # ── Sensor Circuit Parameters ───────────────────────
+    vcc: 5.0                    # Heater/circuit supply voltage
+    rl: 10.0                    # Load resistance (kOhm)
+    r0: 10.0                    # Sensor resistance in clean air (kOhm)
+                                # Calibrate in clean air to determine R0
